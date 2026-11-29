@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 		(a, b) => a.data.pubDate.getTime() - b.data.pubDate.getTime(),
 	);
 	const navigationLink = (post: CollectionEntry<'blog'>): PostNavigationLink => ({
-		href: `/blog/${post.id}/`,
+		href: `/post/${post.id}/`,
 		title: post.data.title,
 		pubDate: post.data.pubDate,
 	});

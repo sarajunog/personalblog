@@ -10,7 +10,7 @@ Each post requires `title`, `description`, and `pubDate`. `updatedDate`, `heroIm
 draft: true
 ```
 
-Drafts are excluded from the homepage and RSS feed, but remain accessible at their direct URL (`/blog/<id>/`). Published posts are ordered by date and link to the previous and next posts. Each post also has a back-to-top button.
+Drafts are excluded from the homepage and RSS feed, but remain accessible at their direct URL (`/post/<id>/`). Published posts are ordered by date and link to the previous and next posts. Each post also has a back-to-top button.
 
 ## Commands
 
