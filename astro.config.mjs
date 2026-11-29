@@ -12,7 +12,7 @@ import rehypeKatex from 'rehype-katex';
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://example.com',
+    site: 'https://blog.sarajuno.xyz',
     integrations: [mdx(), sitemap(), vue()],
     fonts: [
         {
@@ -36,6 +36,26 @@ export default defineConfig({
                     },
                 ],
             },
+        },
+        {
+            provider: fontProviders.local(),
+            name: 'Playfair Display',
+            cssVariable: '--font-playfair',
+            fallbacks: ['serif'],
+            options: {
+                variants: [
+                    {
+                        src: ['./src/assets/fonts/Playfair Display/PlayfairDisplay-Regular.ttf'],
+                        weight: 400,
+                        style: 'normal',
+                        display: 'swap',
+                    },
+                   {
+                        src: ['./src/assets/fonts/Playfair Display/PlayfairDisplay-Bold.ttf'],
+                        weight: 700,
+                        style: 'normal',
+                        display: 'swap',
+                   } 
         },
     ],
     markdown: {
