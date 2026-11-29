@@ -8,9 +8,18 @@ import Header from '../components/Header.astro';
 
 import "katex/dist/katex.min.css";
 
-type Props = CollectionEntry<'blog'>['data'];
+type PostNavigationLink = {
+	href: string;
+	title: string;
+	pubDate: Date;
+};
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+type Props = CollectionEntry<'blog'>['data'] & {
+	previous?: PostNavigationLink;
+	next?: PostNavigationLink;
+};
+
+const { title, description, pubDate, updatedDate, heroImage, previous, next } = Astro.props;
 ---
 
 <html lang="en">
@@ -54,11 +63,38 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 			.last-updated-on {
 				font-style: italic;
 			}
+			.back-to-top {
+				position: fixed;
+				right: 1.5rem;
+				bottom: 1.5rem;
+				z-index: 10;
+				display: grid;
+				width: 3rem;
+				height: 3rem;
+				place-items: center;
+				border: 0;
+				border-radius: 50%;
+				background: rgb(var(--accent));
+				color: #fff;
+				box-shadow: var(--box-shadow);
+				cursor: pointer;
+				transition: transform 0.2s ease;
+			}
+			.back-to-top:hover {
+				transform: translateY(-2px);
+			}
+			.back-to-top:focus-visible {
+				outline: 3px solid currentColor;
+				outline-offset: 3px;
+			}
+			.back-to-top[hidden] {
+				display: none;
+			}
 		</style>
 	</head>
 
   <body>
-    <Header />
+    <Header previous={previous} next={next} />
     <main>
 			<article>
 				<div class="hero-image">
@@ -81,5 +117,43 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				</div>
 			</article>
 		</main>
+		<button
+			class="back-to-top"
+			type="button"
+			aria-label="Volver al inicio del post"
+			data-back-to-top
+			hidden
+		>
+			<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+				<path
+					d="M12 19V5m-7 7 7-7 7 7"
+					fill="none"
+					stroke="currentColor"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+				/>
+			</svg>
+		</button>
+		<script>
+			const backToTopButton = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+
+			if (backToTopButton) {
+				const scrollThreshold = 320;
+				const updateVisibility = () => {
+					backToTopButton.hidden = window.scrollY <= scrollThreshold;
+				};
+
+				window.addEventListener('scroll', updateVisibility, { passive: true });
+				updateVisibility();
+
+				backToTopButton.addEventListener('click', () => {
+					const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+						? 'auto'
+						: 'smooth';
+					window.scrollTo({ top: 0, behavior });
+				});
+			}
+		</script>
 	</body>
 </html>

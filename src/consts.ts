@@ -2,4 +2,4 @@
 // You can import this data from anywhere in your site by using the `import` keyword.
 
 export const SITE_TITLE = 'Blog';
-export const SITE_DESCRIPTION = 'Sara Gaete';
+export const SITE_DESCRIPTION = 'Sara Gaete\'s personal blog';

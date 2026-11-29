@@ -2,19 +2,41 @@
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 
+type PostNavigationLink = {
+	href: string;
+	title: string;
+	pubDate: Date;
+};
+
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
-	return posts.map((post) => ({
+	const posts = (await getCollection('blog')).sort(
+		(a, b) => a.data.pubDate.getTime() - b.data.pubDate.getTime(),
+	);
+	const navigationLink = (post: CollectionEntry<'blog'>): PostNavigationLink => ({
+		href: `/blog/${post.id}/`,
+		title: post.data.title,
+		pubDate: post.data.pubDate,
+	});
+
+	return posts.map((post, index) => ({
 		params: { slug: post.id },
-		props: post,
+		props: {
+			post,
+			previous: index > 0 ? navigationLink(posts[index - 1]) : undefined,
+			next: index < posts.length - 1 ? navigationLink(posts[index + 1]) : undefined,
+		},
 	}));
 }
-type Props = CollectionEntry<'blog'>;
+type Props = {
+	post: CollectionEntry<'blog'>;
+	previous?: PostNavigationLink;
+	next?: PostNavigationLink;
+};
 
-const post = Astro.props;
+const { post, previous, next } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} previous={previous} next={next}>
 	<Content />
 </BlogPost>

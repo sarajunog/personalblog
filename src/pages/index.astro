@@ -18,34 +18,49 @@ const posts = (await getCollection('blog')).sort(
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
     <style>
 			main {
-				width: 960px;
-			}
+        width: 960px;
+        display: flex;
+        gap: 2rem;
+      }
+      .about {
+        width: 320px;
+      }
+      .about p {
+        font-size: 1.2rem;
+        text-align: justify;
+      }
+      .about .location {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        color: rgb(var(--text-dark));
+      }
+      .about a {
+        color: var(--text);
+      }
+      .about a:hover {
+        color: var(--accent);
+      }
+      section {
+        margin-top: 1rem;
+        width: 100%;
+      }
 			ul {
-				display: flex;
-				flex-wrap: wrap;
+				display: flex-list;
 				gap: 2rem;
 				list-style-type: none;
 				margin: 0;
 				padding: 0;
 			}
 			ul li {
-				width: calc(50% - 1rem);
+        margin-bottom: 1.3rem;
 			}
 			ul li * {
 				text-decoration: none;
 				transition: 0.2s ease;
 			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.2rem;
-			}
+
 			ul li img {
 				margin-bottom: 0.5rem;
 				border-radius: 12px;
@@ -55,18 +70,19 @@ const posts = (await getCollection('blog')).sort(
 			}
 			.title {
 				margin: 0;
-				color: rgb(var(--black));
 				line-height: 1;
 			}
 			.date {
 				margin: 0;
-				color: rgb(var(--gray));
+				color: rgb(var(--text-dark));
       }
       .description {
-        color: rgb(var(--text));
+        color: rgb(var(--text-dark));
+        margin: 0;
       }
-			ul li a:hover h4,
-			ul li a:hover .date {
+			ul li a:hover h5,
+      ul li a:hover .date,
+      ul li a:hover .description {
 				color: rgb(var(--accent));
 			}
 			ul a:hover img {
@@ -92,12 +108,29 @@ const posts = (await getCollection('blog')).sort(
 	</head>
 	<body>
     <main>
-			<h2>Sara Gaete</h2>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
+      <div class="about">
+        <h4>Sara Gaete</h4>
+        <p>
+        Physics student, developer, and avid sci-fi reader.<br>This is where I write about projects, thoughts, and other things that catch my attention.
+        </p>
+        <div class="location">
+          <svg viewBox="0 0 25 25" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Valparaíso, Chile</span>
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/sarajunog" target="_blank" aria-label="GitHub profile">
+            <svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32" astro-icon="social/github">
+				      <path
+					      fill="currentColor"
+					      d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+				      ></path>
+			      </svg>
+          </a>
+        </div>
+      </div>
 			<section>
 				<ul>
 					{posts.map((post) => (
