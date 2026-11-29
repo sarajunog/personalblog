@@ -1,0 +1,22 @@
+---
+import HeaderLink from './HeaderLink.astro';
+
+type Props = {next?: string, previous?: string};
+
+const {next, previous} = Astro.props;
+---
+
+<style>
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1rem 0 1rem;
+}
+</style>
+
+<div class="header">
+  {previous && <HeaderLink href={previous} class="header-link">Previous</HeaderLink>}
+  <HeaderLink href="/" class="header-link">Home</HeaderLink>
+  {next && <HeaderLink href={next} class="header-link">Next</HeaderLink>}
+</div>
