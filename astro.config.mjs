@@ -55,7 +55,9 @@ export default defineConfig({
                         weight: 700,
                         style: 'normal',
                         display: 'swap',
-                   } 
+                   },
+                ],
+            },
         },
     ],
     markdown: {
