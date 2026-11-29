@@ -1,0 +1,57 @@
+---
+import HeaderLink from './HeaderLink.astro';
+import FormattedDate from './FormattedDate.astro';
+
+type PostNavigationLink = {
+	href: string;
+	title: string;
+	pubDate: Date;
+};
+
+type Props = { next?: PostNavigationLink; previous?: PostNavigationLink };
+
+const { next, previous } = Astro.props;
+---
+
+<style>
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  padding: 1rem 1rem 0 1rem;
+}
+.previous {
+  grid-column: 1;
+  justify-self: start;
+  min-width: 0;
+}
+.home {
+  grid-column: 2;
+  justify-self: center;
+}
+.next {
+  grid-column: 3;
+  justify-self: end;
+  min-width: 0;
+}
+</style>
+
+<div class="header">
+  {previous && (
+    <div class="previous">
+      <HeaderLink href={previous.href} class="header-link">
+        Previous: <strong>{previous.title}</strong> (<FormattedDate date={previous.pubDate} />)
+      </HeaderLink>
+    </div>
+  )}
+  <div class="home">
+    <HeaderLink href="/" class="header-link">Home</HeaderLink>
+  </div>
+  {next && (
+    <div class="next">
+      <HeaderLink href={next.href} class="header-link">
+        Next: <strong>{next.title}</strong> (<FormattedDate date={next.pubDate} />)
+      </HeaderLink>
+    </div>
+  )}
+</div>

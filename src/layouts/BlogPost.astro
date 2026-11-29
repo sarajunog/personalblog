@@ -1,0 +1,159 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+
+import "katex/dist/katex.min.css";
+
+type PostNavigationLink = {
+	href: string;
+	title: string;
+	pubDate: Date;
+};
+
+type Props = CollectionEntry<'blog'>['data'] & {
+	previous?: PostNavigationLink;
+	next?: PostNavigationLink;
+};
+
+const { title, description, pubDate, updatedDate, heroImage, previous, next } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+			main {
+				width: calc(100% - 2em);
+				max-width: 100%;
+        margin: 0;
+			}
+			.hero-image {
+				width: 100%;
+			}
+			.hero-image img {
+				display: block;
+				margin: 0 auto;
+				border-radius: 12px;
+				box-shadow: var(--box-shadow);
+			}
+			.prose {
+				width: 720px;
+				max-width: calc(100% - 2em);
+				margin: auto;
+				padding: 1em;
+				color: rgb(var(--text));
+			}
+			.title {
+				margin-bottom: 1em;
+				padding: 1em 0;
+				text-align: center;
+				line-height: 1;
+			}
+			.title h1 {
+				margin: 0 0 0.5em 0;
+			}
+			.date {
+				margin-bottom: 0.5em;
+				color: rgb(var(--text-dark));
+			}
+			.last-updated-on {
+				font-style: italic;
+			}
+			.back-to-top {
+				position: fixed;
+				right: 1.5rem;
+				bottom: 1.5rem;
+				z-index: 10;
+				display: grid;
+				width: 3rem;
+				height: 3rem;
+				place-items: center;
+				border: 0;
+				border-radius: 50%;
+				background: rgb(var(--accent));
+				color: #fff;
+				box-shadow: var(--box-shadow);
+				cursor: pointer;
+				transition: transform 0.2s ease;
+			}
+			.back-to-top:hover {
+				transform: translateY(-2px);
+			}
+			.back-to-top:focus-visible {
+				outline: 3px solid currentColor;
+				outline-offset: 3px;
+			}
+			.back-to-top[hidden] {
+				display: none;
+			}
+		</style>
+	</head>
+
+  <body>
+    <Header previous={previous} next={next} />
+    <main>
+			<article>
+				<div class="hero-image">
+					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
+				</div>
+				<div class="prose">
+					<div class="title">
+						<div class="date">
+							<FormattedDate date={pubDate} />
+							{updatedDate && (
+								<div class="last-updated-on">
+									Last updated on <FormattedDate date={updatedDate} />
+								</div>
+							)}
+						</div>
+						<h1>{title}</h1>
+						<hr />
+					</div>
+					<slot />
+				</div>
+			</article>
+		</main>
+		<button
+			class="back-to-top"
+			type="button"
+			aria-label="Volver al inicio del post"
+			data-back-to-top
+			hidden
+		>
+			<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+				<path
+					d="M12 19V5m-7 7 7-7 7 7"
+					fill="none"
+					stroke="currentColor"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+				/>
+			</svg>
+		</button>
+		<script>
+			const backToTopButton = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+
+			if (backToTopButton) {
+				const scrollThreshold = 320;
+				const updateVisibility = () => {
+					backToTopButton.hidden = window.scrollY <= scrollThreshold;
+				};
+
+				window.addEventListener('scroll', updateVisibility, { passive: true });
+				updateVisibility();
+
+				backToTopButton.addEventListener('click', () => {
+					const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+						? 'auto'
+						: 'smooth';
+					window.scrollTo({ top: 0, behavior });
+				});
+			}
+		</script>
+	</body>
+</html>
